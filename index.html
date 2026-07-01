@@ -3,251 +3,389 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Legend Gets Older 🎂</title>
+    <title>SYSTEM OVERRIDE: Rahul's Aging Protocol 🖥️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        /* --- DESIGN STYLE: Dark Background with Neon Accents --- */
         :root {
-            --bg-color: #0b0c10;
-            --text-color: #c5c6c7;
-            --neon-blue: #45f3ff;
-            --neon-gold: #ffd700;
-            --neon-pink: #ff007f;
+            --bg-dark: #050508;
+            --panel-bg: rgba(10, 12, 18, 0.7);
+            --neon-cyan: #00f3ff;
+            --neon-green: #39ff14;
+            --neon-pink: #ff0055;
+            --text-muted: #8f9cae;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Fira Code', monospace;
             overflow-x: hidden;
-        }
-
-        section {
-            width: 90%;
-            max-width: 800px;
-            margin: 40px 0;
             padding: 20px;
-            border-radius: 15px;
-            background: rgba(255, 255, 255, 0.03);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            /* Animated grid background for that professional dev look */
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
         }
 
-        /* --- GLOWING TEXT & HEADINGS --- */
-        h1, h2 {
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* --- TERMINAL / GLASS PANELS --- */
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Terminal Window Header Decoration */
+        .panel::before {
+            content: "● ● ●";
+            position: absolute;
+            top: 8px;
+            left: 15px;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.2);
+            word-spacing: 4px;
+        }
+
+        /* --- HEADER / HERO SECTION --- */
+        .header-panel {
+            text-align: center;
+            padding-top: 40px;
+            border-color: var(--neon-pink);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
             color: #fff;
-            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-pink);
+            margin-bottom: 10px;
+            animation: pulse 2s infinite alternate;
         }
 
-        .gold-glow {
-            color: var(--neon-gold);
-            text-shadow: 0 0 10px var(--neon-gold);
+        .glitch-text {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 8px var(--neon-cyan);
+            font-weight: bold;
         }
 
-        /* --- HERO SECTION --- */
-        .hero {
-            margin-top: 60px;
+        /* Profile image styling with scanline effect */
+        .avatar-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 20px auto;
         }
 
-        .profile-pic {
-            width: 150px;
-            height: 150px;
+        .profile-avatar {
+            width: 100%;
+            height: 100%;
             border-radius: 50%;
-            border: 4px solid var(--neon-blue);
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            box-shadow: 0 0 20px var(--neon-blue);
+            border: 2px solid var(--neon-cyan);
             object-fit: cover;
-            background-color: #333; /* Placeholder color */
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--neon-cyan);
         }
 
-        .profile-pic:active {
-            transform: scale(0.95);
-        }
-
-        /* --- STATS & ACHIEVEMENTS TABLES/LISTS --- */
-        .grid {
+        /* --- DASHBOARD GRID --- */
+        .dashboard-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
         }
 
-        .card {
-            background: rgba(69, 243, 255, 0.05);
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid rgba(69, 243, 255, 0.2);
+        /* --- METRIC CARDS --- */
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* --- INTERACTIVE BUTTONS --- */
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            color: var(--text-muted);
+        }
+
+        .value {
+            font-weight: bold;
+            color: var(--neon-green);
+        }
+
+        /* Progress Bar for Funny Stats */
+        .bar-container {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            height: 6px;
+            border-radius: 3px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+            width: 0%;
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* --- THE DYNAMIC COUNTER --- */
+        .counter-container {
+            text-align: center;
+            border-color: var(--neon-green);
+        }
+
+        .counter-display {
+            font-size: 1.6rem;
+            color: var(--neon-green);
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+            margin-top: 15px;
+            font-weight: 700;
+        }
+
+        /* --- BUTTONS & INTERACTION --- */
         .btn {
             background: transparent;
-            color: #fff;
-            border: 2px solid var(--neon-blue);
+            font-family: 'Fira Code', monospace;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
             padding: 12px 24px;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 25px;
+            font-size: 0.9rem;
+            border-radius: 4px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 10px rgba(69, 243, 255, 0.3);
-            text-decoration: none;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
             display: inline-block;
-            margin: 15px 0;
+            margin-top: 15px;
+            text-decoration: none;
         }
 
         .btn:hover {
-            background: var(--neon-blue);
-            color: #000;
-            box-shadow: 0 0 20px var(--neon-blue);
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+            transform: scale(1.02);
         }
 
         .btn-danger {
             border-color: var(--neon-pink);
-            box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+            color: var(--neon-pink);
         }
 
         .btn-danger:hover {
-            background: var(--neon-pink);
-            color: #fff;
-            box-shadow: 0 0 20px var(--neon-pink);
+            background: rgba(255, 0, 85, 0.1);
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
         }
 
-        #jokeMessage, #easterEggMessage {
-            margin-top: 15px;
-            font-weight: bold;
-            color: var(--neon-gold);
+        /* --- ALERTS & NOTIFICATIONS --- */
+        .sys-alert {
             display: none;
-            animation: fadeIn 0.5s ease-in;
+            background: rgba(255, 0, 85, 0.1);
+            border-left: 4px solid var(--neon-pink);
+            padding: 15px;
+            margin-top: 15px;
+            color: #ffcccc;
+            font-size: 0.9rem;
+            border-radius: 0 4px 4px 0;
+            animation: fadeIn 0.3s ease;
         }
 
-        /* --- COUNTER --- */
-        .counter-box {
-            font-size: 1.5rem;
-            font-weight: bold;
-            letter-spacing: 1px;
-            color: var(--neon-gold);
+        /* --- HEARTFELT BROTHER SECTION --- */
+        .heartfelt-msg {
+            border-left: 4px solid var(--neon-cyan);
+            font-style: italic;
+            color: #e0e6ed;
+            line-height: 1.6;
+            background: rgba(0, 243, 255, 0.02);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes pulse {
+            0% { text-shadow: 0 0 8px var(--neon-pink); }
+            100% { text-shadow: 0 0 22px var(--neon-pink), 0 0 30px var(--neon-pink); }
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Tweak */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.6rem; }
+            .counter-display { font-size: 1.1rem; }
         }
     </style>
 </head>
 <body>
 
-    <section class="hero">
-        <h1>WARNING! 🚨</h1>
-        <p style="font-size: 1.2rem;">A very rare, ancient creature is celebrating his birthday today...</p>
-        
-        <img src="https://via.placeholder.com/150" alt="Rahul Ghosh" class="profile-pic" id="profilePic">
-        <p style="font-size: 0.8rem; color: gray;">(Psst... try clicking his face multiple times)</p>
-        
-        <h2 class="gold-glow">Rahul Ghosh</h2>
-        
-        <div id="easterEggMessage">
-            🏆 UNLOCKED: "Most Annoying Brother Award" 🥇<br>
-            (No refunds, you earned it!)
+    <div class="container">
+
+        <div class="panel header-panel">
+            <h1>[!] SYSTEM THREAT DETECTED</h1>
+            <p>CRITICAL EVENT: Sibling unit <span class="glitch-text">Rahul Ghosh</span> has bypassed security protocols and achieved another year of structural decay.</p>
+            
+            <div class="avatar-container">
+                <img src="https://via.placeholder.com/150/0b0c10/00f3ff?text=RAHUL" alt="Rahul Ghosh" class="profile-avatar" id="avatarPic">
+            </div>
+            <p style="font-size: 0.75rem; color: var(--text-muted);">[CLICK AVATAR TO PROBE BIOMETRICS]</p>
+            
+            <div class="sys-alert" id="easterEgg" style="border-color: var(--neon-green); color: var(--neon-green); background: rgba(57,255,20,0.05);">
+                ✔ EXPLOIT SUCCESSFUL: "Most Annoying Brother Award" uploaded to his central database. 🥇
+            </div>
         </div>
-    </section>
 
-    <section>
-        ### 📊 Current Specimen Statistics
-        <div class="grid">
-            <div class="card">📉 <strong>Hair Count:</strong> Decreasing Daily</div>
-            <div class="card">😎 <strong>Attitude Level:</strong> 9999+</div>
-            <div class="card">🔍 <strong>Intelligence:</strong> Under Investigation</div>
-            <div class="card">🦥 <strong>Laziness Level:</strong> Master Class</div>
+        <div class="dashboard-grid">
+
+            <div class="panel">
+                <h3>⚡ SPECIMEN METRICS</h3>
+                <div style="margin-top: 15px;">
+                    <div class="metric-row">
+                        <span class="label">Attitude Parameter</span>
+                        <span class="value" style="color: var(--neon-pink)">9999+ [CRITICAL]</span>
+                    </div>
+                    <div class="bar-container"><div class="bar-fill" style="width: 100%; background: var(--neon-pink);"></div></div>
+
+                    <div class="metric-row">
+                        <span class="label">Hair Density Baseline</span>
+                        <span class="value">-14% Daily</span>
+                    </div>
+                    <div class="bar-container"><div class="bar-fill" style="width: 45%;"></div></div>
+
+                    <div class="metric-row">
+                        <span class="label">Intelligence Quotient</span>
+                        <span class="value">Under Investigation</span>
+                    </div>
+                    <div class="bar-container"><div class="bar-fill" style="width: 12%;"></div></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>🏆 CORE COMPETENCIES</h3>
+                <div style="margin-top: 15px;">
+                    <div class="metric-row">
+                        <span class="label">🍕 Food Destruction</span>
+                        <span class="value">Elite tier</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="label">😴 "5 Mins More" CEO</span>
+                        <span class="value">10+ Years Exp</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="label">🎤 Giving Unwanted Advice</span>
+                        <span class="value">Masterclass Level</span>
+                    </div>
+                </div>
+            </div>
+
         </div>
-    </section>
 
-    <section>
-        ### 🏆 Certified Lifetime Achievements
-        <div class="grid">
-            <div class="card">🍕 Professional Food Destroyer</div>
-            <div class="card">😴 CEO of "5 More Minutes of Sleep"</div>
-            <div class="card">🎤 Master of Giving Unsolicited Advice</div>
-            <div class="card">🎮 World Champion at Losing Remote Controls</div>
+        <div class="panel counter-container">
+            <h3>⏳ EXPIRATION & AGING MONITOR</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Total consecutive seconds on Earth without clearing browser history:</p>
+            <div class="counter-display" id="liveChronometer">Initializing Temporal Scanners...</div>
         </div>
-    </section>
 
-    <section>
-        ### 🛑 Danger Zone
-        <p>Whatever you do, don't interact with the system.</p>
-        <button class="btn btn-danger" id="jokeBtn">DON'T CLICK THIS BUTTON</button>
-        <div id="jokeMessage">
-            "Happy Birthday! You've officially reached the age where your back goes out more than you do! 🎉"
+        <div class="panel" style="text-align: center;">
+            <h3>⚠️ SECURITY CORE</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Do not interact with the override mechanism.</p>
+            <button class="btn btn-danger" id="malfunctionBtn">TERMINATE SYSTEM</button>
+            <div class="sys-alert" id="malfunctionMsg">
+                [SYSTEM OVERHEATING]: "Error 404: Wisdom not found. Happy Birthday, old man! Your back is officially older than your jokes." 🎂
+            </div>
         </div>
-    </section>
 
-    <section>
-        ### ⏳ Time Spent Being Old
-        <p>You have been terrorizing the planet for exactly:</p>
-        <div class="counter-box" id="oldCounter">Calculating your ancient history...</div>
-    </section>
+        <div class="panel heartfelt-msg">
+            <span style="color: var(--neon-cyan); font-weight: bold; display: block; margin-bottom: 10px;">// DECRYPTED SIBLING MESSAGE:</span>
+            "Alright, jokes entirely aside. Despite your absolutely chaotic taste in music, your questionable life decisions, and the fact that you actively steal my snacks—you're still my favorite brother. Thanks for always having my back when it actually matters. Have an incredible birthday, legend!" ❤️
+        </div>
 
-    <section style="border-color: var(--neon-pink);">
-        ### ❤️ From Your Favorite Sibling
-        <blockquote>
-            "Alright, jokes aside. Despite your terrible taste in music, your questionable life choices, and the fact that you steal my snacks—you're still my favorite brother. Thanks for always having my back (and being older than me). Have an amazing day, legend!"
-        </blockquote>
-    </section>
+        <div style="text-align: center; margin-bottom: 40px;">
+            <a href="memories.html" class="btn">Proceed to Database Phase II (Memories) 🚀</a>
+        </div>
 
-    <section style="background: none; box-shadow: none; border: none;">
-        <a href="memories.html" class="btn">Proceed to Next Page (Memories & Wishes) 🚀</a>
-    </section>
+    </div>
 
     <script>
-        // --- 1. Interactive Joke Button ---
-        const jokeBtn = document.getElementById('jokeBtn');
-        const jokeMessage = document.getElementById('jokeMessage');
-        
-        jokeBtn.addEventListener('click', () => {
-            jokeMessage.style.display = 'block';
-            jokeBtn.textContent = "I TOLD YOU NOT TO CLICK!";
+        // --- LIVE TIME SENSOR (DOB: 01-07-1998) ---
+        // Date parameter format: Year, Month (0-indexed so 6 = July), Day
+        const birthTimestamp = new Date(1998, 6, 1).getTime(); 
+
+        function runChronometer() {
+            const currentTimestamp = new Date().getTime();
+            const timeDelta = currentTimestamp - birthTimestamp;
+
+            // Mathematical Conversions
+            const totalDays = Math.floor(timeDelta / (1000 * 60 * 60 * 24));
+            const pendingHours = Math.floor((timeDelta % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const pendingMinutes = Math.floor((timeDelta % (1000 * 60 * 60)) / (1000 * 60));
+            const pendingSeconds = Math.floor((timeDelta % (1000 * 60)) / 1000);
+
+            document.getElementById('liveChronometer').innerHTML = 
+                `${totalDays} DAYS // ${pendingHours} HRS // ${pendingMinutes} MINS // ${pendingSeconds} SECS`;
+        }
+        setInterval(runChronometer, 1000);
+        runChronometer(); // instant initial run
+
+        // --- BUTTON EXPLOIT ---
+        const malBtn = document.getElementById('malfunctionBtn');
+        const malMsg = document.getElementById('malfunctionMsg');
+        malBtn.addEventListener('click', () => {
+            malMsg.style.display = 'block';
+            malBtn.innerText = "ACCESS DENIED / ROAST ACTIVATED";
         });
 
-        // --- 2. Secret Easter Egg ---
-        const profilePic = document.getElementById('profilePic');
-        const easterEgg = document.getElementById('easterEggMessage');
-        let clickCount = 0;
-
-        profilePic.addEventListener('click', () => {
-            clickCount++;
-            if (clickCount === 5) {
-                easterEgg.style.display = 'block';
-                alert("🎉 Achievement Unlocked: Most Annoying Brother Award!");
+        // --- AVATAR EASTER EGG PROBE ---
+        const avatar = document.getElementById('avatarPic');
+        const eggDisplay = document.getElementById('easterEgg');
+        let probes = 0;
+        avatar.addEventListener('click', () => {
+            probes++;
+            if(probes === 5) {
+                eggDisplay.style.display = 'block';
             }
         });
 
-        // --- 3. "How Long You've Been Old" Counter ---
-        // Change the date string below to his actual birthdate (Format: YYYY-MM-DD)
-        const birthDate = new Date('2000-01-01'); 
-
-        function updateCounter() {
-            const now = new Date();
-            const difference = now - birthDate;
-
-            // Math to convert milliseconds to Days, Hours, Minutes, Seconds
-            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
-
-            document.getElementById('oldCounter').innerHTML = 
-                `${days} Days, ${hours} Hours, ${minutes} Minutes, and ${seconds} Seconds`;
-        }
-
-        // Run counter immediately and update every second
-        updateCounter();
-        setInterval(updateCounter, 1000);
+        // --- ANIMATE STAT BARS ON LOAD ---
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const fills = document.querySelectorAll('.bar-fill');
+                fills.forEach(bar => {
+                    // Triggers width transition from 0 to target css styling
+                    const targetWidth = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => { bar.style.width = targetWidth; }, 100);
+                });
+            }, 300);
+        });
     </script>
 </body>
 </html>
