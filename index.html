@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Legend Gets Older 🎂</title>
+    <style>
+        /* --- DESIGN STYLE: Dark Background with Neon Accents --- */
+        :root {
+            --bg-color: #0b0c10;
+            --text-color: #c5c6c7;
+            --neon-blue: #45f3ff;
+            --neon-gold: #ffd700;
+            --neon-pink: #ff007f;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        section {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px 0;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- GLOWING TEXT & HEADINGS --- */
+        h1, h2 {
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+        }
+
+        .gold-glow {
+            color: var(--neon-gold);
+            text-shadow: 0 0 10px var(--neon-gold);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            margin-top: 60px;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--neon-blue);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 0 20px var(--neon-blue);
+            object-fit: cover;
+            background-color: #333; /* Placeholder color */
+        }
+
+        .profile-pic:active {
+            transform: scale(0.95);
+        }
+
+        /* --- STATS & ACHIEVEMENTS TABLES/LISTS --- */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: rgba(69, 243, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(69, 243, 255, 0.2);
+        }
+
+        /* --- INTERACTIVE BUTTONS --- */
+        .btn {
+            background: transparent;
+            color: #fff;
+            border: 2px solid var(--neon-blue);
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(69, 243, 255, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            margin: 15px 0;
+        }
+
+        .btn:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        .btn-danger {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+        }
+
+        .btn-danger:hover {
+            background: var(--neon-pink);
+            color: #fff;
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        #jokeMessage, #easterEggMessage {
+            margin-top: 15px;
+            font-weight: bold;
+            color: var(--neon-gold);
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        /* --- COUNTER --- */
+        .counter-box {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: var(--neon-gold);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>WARNING! 🚨</h1>
+        <p style="font-size: 1.2rem;">A very rare, ancient creature is celebrating his birthday today...</p>
+        
+        <img src="https://via.placeholder.com/150" alt="Rahul Ghosh" class="profile-pic" id="profilePic">
+        <p style="font-size: 0.8rem; color: gray;">(Psst... try clicking his face multiple times)</p>
+        
+        <h2 class="gold-glow">Rahul Ghosh</h2>
+        
+        <div id="easterEggMessage">
+            🏆 UNLOCKED: "Most Annoying Brother Award" 🥇<br>
+            (No refunds, you earned it!)
+        </div>
+    </section>
+
+    <section>
+        ### 📊 Current Specimen Statistics
+        <div class="grid">
+            <div class="card">📉 <strong>Hair Count:</strong> Decreasing Daily</div>
+            <div class="card">😎 <strong>Attitude Level:</strong> 9999+</div>
+            <div class="card">🔍 <strong>Intelligence:</strong> Under Investigation</div>
+            <div class="card">🦥 <strong>Laziness Level:</strong> Master Class</div>
+        </div>
+    </section>
+
+    <section>
+        ### 🏆 Certified Lifetime Achievements
+        <div class="grid">
+            <div class="card">🍕 Professional Food Destroyer</div>
+            <div class="card">😴 CEO of "5 More Minutes of Sleep"</div>
+            <div class="card">🎤 Master of Giving Unsolicited Advice</div>
+            <div class="card">🎮 World Champion at Losing Remote Controls</div>
+        </div>
+    </section>
+
+    <section>
+        ### 🛑 Danger Zone
+        <p>Whatever you do, don't interact with the system.</p>
+        <button class="btn btn-danger" id="jokeBtn">DON'T CLICK THIS BUTTON</button>
+        <div id="jokeMessage">
+            "Happy Birthday! You've officially reached the age where your back goes out more than you do! 🎉"
+        </div>
+    </section>
+
+    <section>
+        ### ⏳ Time Spent Being Old
+        <p>You have been terrorizing the planet for exactly:</p>
+        <div class="counter-box" id="oldCounter">Calculating your ancient history...</div>
+    </section>
+
+    <section style="border-color: var(--neon-pink);">
+        ### ❤️ From Your Favorite Sibling
+        <blockquote>
+            "Alright, jokes aside. Despite your terrible taste in music, your questionable life choices, and the fact that you steal my snacks—you're still my favorite brother. Thanks for always having my back (and being older than me). Have an amazing day, legend!"
+        </blockquote>
+    </section>
+
+    <section style="background: none; box-shadow: none; border: none;">
+        <a href="memories.html" class="btn">Proceed to Next Page (Memories & Wishes) 🚀</a>
+    </section>
+
+    <script>
+        // --- 1. Interactive Joke Button ---
+        const jokeBtn = document.getElementById('jokeBtn');
+        const jokeMessage = document.getElementById('jokeMessage');
+        
+        jokeBtn.addEventListener('click', () => {
+            jokeMessage.style.display = 'block';
+            jokeBtn.textContent = "I TOLD YOU NOT TO CLICK!";
+        });
+
+        // --- 2. Secret Easter Egg ---
+        const profilePic = document.getElementById('profilePic');
+        const easterEgg = document.getElementById('easterEggMessage');
+        let clickCount = 0;
+
+        profilePic.addEventListener('click', () => {
+            clickCount++;
+            if (clickCount === 5) {
+                easterEgg.style.display = 'block';
+                alert("🎉 Achievement Unlocked: Most Annoying Brother Award!");
+            }
+        });
+
+        // --- 3. "How Long You've Been Old" Counter ---
+        // Change the date string below to his actual birthdate (Format: YYYY-MM-DD)
+        const birthDate = new Date('2000-01-01'); 
+
+        function updateCounter() {
+            const now = new Date();
+            const difference = now - birthDate;
+
+            // Math to convert milliseconds to Days, Hours, Minutes, Seconds
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('oldCounter').innerHTML = 
+                `${days} Days, ${hours} Hours, ${minutes} Minutes, and ${seconds} Seconds`;
+        }
+
+        // Run counter immediately and update every second
+        updateCounter();
+        setInterval(updateCounter, 1000);
+    </script>
+</body>
+</html>
